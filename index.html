@@ -10,17 +10,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LUNÉ's Daily" />
   <link rel="manifest" href="./manifest.json" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-
   <style>
     :root {
       --bg1: #f8f5ff;
       --bg2: #eef4ff;
-      --card: rgba(255, 255, 255, 0.85);
+      --card: rgba(255, 255, 255, 0.88);
       --primary: #8b7cf6;
       --primary-soft: #ebe7ff;
-      --accent: #a78bfa;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
       --text: #3b3556;
       --muted: #8a83a6;
       --border: rgba(139, 124, 246, 0.16);
@@ -99,6 +99,25 @@
       box-shadow: var(--shadow);
     }
 
+    .card.bonus-card {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.92), rgba(255, 245, 250, 0.92));
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title.bonus-title {
+      color: #b45309;
+    }
+
     .date-bar {
       display: flex;
       justify-content: space-between;
@@ -122,7 +141,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
@@ -139,7 +158,12 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #93c5fd, #a78bfa, #f9a8d4);
-      transition: width 0.35s cubic-bezier(.22,1,.36,1);
+      transition: width 0.35s cubic-bezier(.22,1,.36,1), background 0.35s ease;
+    }
+
+    .progress-fill.super {
+      background: linear-gradient(90deg, #a78bfa, #f472b6, #fbbf24, #fde047);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
     }
 
     .task-list {
@@ -170,6 +194,15 @@
       border-color: rgba(167, 139, 250, 0.35);
     }
 
+    .task-item.bonus-item {
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .task-item.bonus-item.done {
+      background: linear-gradient(90deg, #fef3c7, #fce7f3);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
     .check-circle {
       width: 26px;
       height: 26px;
@@ -184,8 +217,18 @@
       background: #fff;
     }
 
+    .task-item.bonus-item .check-circle {
+      border-color: #fcd34d;
+    }
+
     .task-item.done .check-circle {
       background: linear-gradient(135deg, #8b7cf6, #f472b6);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .task-item.bonus-item.done .check-circle {
+      background: linear-gradient(135deg, #f59e0b, #f472b6);
       border-color: transparent;
       color: #fff;
     }
@@ -217,6 +260,11 @@
       font-weight: 600;
     }
 
+    .task-tag.bonus-tag {
+      background: var(--gold-soft);
+      color: #b45309;
+    }
+
     .del-btn {
       border: none;
       background: transparent;
@@ -235,9 +283,10 @@
     .add-inputs {
       display: flex;
       gap: 8px;
+      align-items: center;
     }
 
-    input, select {
+    input[type="text"], select {
       font-family: inherit;
       font-size: 14px;
       border: 1px solid var(--border);
@@ -251,6 +300,20 @@
 
     input[type="text"] {
       flex: 1;
+    }
+
+    .bonus-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #b45309;
+      background: var(--gold-soft);
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .primary-btn {
@@ -310,6 +373,12 @@
       background: linear-gradient(135deg, #ebe7ff, #fce7f3);
     }
 
+    .cal-day.super {
+      background: linear-gradient(135deg, #fef3c7, #fce7f3);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.22);
+    }
+
     .cal-day .dot {
       font-size: 10px;
       line-height: 1;
@@ -322,7 +391,7 @@
       right: 0;
       bottom: 0;
       padding: 10px 16px calc(env(safe-area-inset-bottom, 10px) + 6px);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: flex;
@@ -363,7 +432,7 @@
       text-align: center;
       color: var(--muted);
       font-size: 13px;
-      padding: 18px 0;
+      padding: 12px 0;
     }
 
     .toast {
@@ -381,6 +450,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -412,7 +482,7 @@
         </div>
         <div class="progress-head">
           <span id="progressText">今日月光進度</span>
-          <span id="progressPct">0%</span>
+          <span id="progressPct">0分</span>
         </div>
         <div class="progress-track">
           <div id="progressFill" class="progress-fill"></div>
@@ -420,12 +490,23 @@
       </div>
 
       <div class="card">
+        <div class="section-title">
+          <span>🌙 日常必做（滿分 100 分）</span>
+          <span id="normalCount">0/0</span>
+        </div>
         <div id="taskList" class="task-list"></div>
+      </div>
+
+      <div class="card bonus-card">
+        <div class="section-title bonus-title">
+          <span>👑 額外加分挑戰（有做 +20 分，不強迫）</span>
+        </div>
+        <div id="bonusList" class="task-list"></div>
       </div>
 
       <div class="card add-row">
         <div class="add-inputs">
-          <input id="newTaskInput" type="text" placeholder="新增每日小任務（例如：背單字10個）" />
+          <input id="newTaskInput" type="text" placeholder="新增任務（例如：多散步10分鐘）" />
           <button id="addTaskBtn" class="primary-btn">新增</button>
         </div>
         <div class="add-inputs">
@@ -435,6 +516,10 @@
             <option value="🐾 運動健康">🐾 運動健康</option>
             <option value="💫 追星充電">💫 追星充電</option>
           </select>
+          <label class="bonus-check-label">
+            <input id="isBonusCheck" type="checkbox" />
+            <span>👑 設為加分項</span>
+          </label>
         </div>
       </div>
     </section>
@@ -448,8 +533,8 @@
           <button id="nextMonth" class="icon-btn" style="width:34px;height:34px;font-size:14px;">▶</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
-        <p style="font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0;">
-          🌕 全部完成 ✨ 部分完成 （點擊日期可補打卡）
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6;">
+          👑 120分超棒日 🌕 100分滿月 ✨ 部分完成 🌟 只做加分項
         </p>
       </div>
     </section>
@@ -459,7 +544,7 @@
       <div class="card" style="display:flex;flex-direction:column;gap:10px;">
         <div style="font-weight:700;font-size:15px;">☁️ 資料備份與還原</div>
         <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.5;">
-          所有打卡紀錄都會自動保存在你的手機瀏覽器裡。換手機或想留存備份時，可以一鍵匯出成檔案。
+          所有打卡紀錄都會自動保存在手機裡。想換手機或留存紀錄時，可以隨時匯出備份檔。
         </p>
         <button id="exportBtn" class="primary-btn">匯出紀錄（JSON 備份檔）</button>
         <label class="icon-btn" style="width:100%;font-size:14px;font-weight:700;color:var(--primary);">
@@ -477,7 +562,6 @@
   </nav>
 
   <script>
-    // 註冊 Service Worker (支援離線與 PWA)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -488,19 +572,17 @@
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
       sound: true,
       tasks: [
-        { id: 't1', title: '喝夠 1500cc 水', tag: '🐾 運動健康' },
-        { id: 't2', title: '伸展或活動 15 分鐘', tag: '🐾 運動健康' },
-        { id: 't3', title: '睡前閱讀或學外語', tag: '✨ 自我成長' }
+        { id: 't1', title: '喝夠 1500cc 水', tag: '🐾 運動健康', isBonus: false },
+        { id: 't2', title: '伸展或活動 15 分鐘', tag: '🐾 運動健康', isBonus: false },
+        { id: 't3', title: '睡前閱讀或學外語', tag: '✨ 自我成長', isBonus: false },
+        { id: 'b1', title: '額外多挑戰一件小事 ✨', tag: '👑 加分挑戰', isBonus: true }
       ],
       records: {}
     };
 
     const todayStr = () => formatDate(new Date());
     function formatDate(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     let selectedDate = todayStr();
@@ -514,7 +596,7 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 1800);
+      setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     // 可愛遊戲音效 (Web Audio API)
@@ -557,6 +639,78 @@
         playTone(n, 0.2, i * 0.07, 'triangle', 0.12);
       });
     }
+    function sfxSuper120() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((n, i) => {
+        playTone(n, 0.25, i * 0.065, 'triangle', 0.13);
+      });
+    }
+
+    function calcDayScore(ds) {
+      const doneList = state.records[ds] || [];
+      const normalTasks = state.tasks.filter(t => !t.isBonus);
+      const bonusTasks = state.tasks.filter(t => t.isBonus);
+
+      const normalDone = normalTasks.filter(t => doneList.includes(t.id)).length;
+      const bonusDone = bonusTasks.filter(t => doneList.includes(t.id)).length;
+
+      const baseScore = normalTasks.length ? Math.round((normalDone / normalTasks.length) * 100) : 0;
+      const extraScore = bonusDone > 0 ? 20 : 0;
+      return {
+        normalTotal: normalTasks.length,
+        normalDone,
+        bonusTotal: bonusTasks.length,
+        bonusDone,
+        baseScore,
+        extraScore,
+        totalScore: baseScore + extraScore
+      };
+    }
+
+    function buildTaskElement(task, isDone) {
+      const item = document.createElement('div');
+      item.className = `task-item${task.isBonus ? ' bonus-item' : ''}${isDone ? ' done' : ''}`;
+      item.innerHTML = `
+        <div class="check-circle">${isDone ? (task.isBonus ? '👑' : '✓') : ''}</div>
+        <div class="task-info">
+          <div class="task-title">${escapeHtml(task.title)}</div>
+          <span class="task-tag${task.isBonus ? ' bonus-tag' : ''}">${task.isBonus ? '👑 +20分加分項' : escapeHtml(task.tag)}</span>
+        </div>
+        <button class="del-btn" aria-label="刪除">✕</button>
+      `;
+      item.addEventListener('click', (e) => {
+        if (e.target.classList.contains('del-btn')) {
+          e.stopPropagation();
+          state.tasks = state.tasks.filter(t => t.id !== task.id);
+          save();
+          sfxClick();
+          render();
+          return;
+        }
+        const cur = state.records[selectedDate] || [];
+        if (cur.includes(task.id)) {
+          state.records[selectedDate] = cur.filter(id => id !== task.id);
+          sfxUncheck();
+        } else {
+          state.records[selectedDate] = [...cur, task.id];
+          const s = calcDayScore(selectedDate);
+          if (s.totalScore >= 120) {
+            sfxSuper120();
+            showToast('👑 太厲害了！今日 120 分突破滿月！');
+          } else if (s.baseScore === 100 && !task.isBonus) {
+            sfxCompleteAll();
+            showToast('🌕 今日日常任務 100% 達成！');
+          } else if (task.isBonus) {
+            sfxCompleteAll();
+            showToast('🌟 額外加分 +20 分！');
+          } else {
+            sfxCheck();
+          }
+        }
+        save();
+        render();
+      });
+      return item;
+    }
 
     function render() {
       document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
@@ -565,60 +719,42 @@
       document.getElementById('dateLabel').textContent = `${y}年 ${Number(m)}月 ${Number(d)}日`;
       document.getElementById('dateSub').textContent = selectedDate === todayStr() ? '今天 ✨' : '歷史補打卡模式';
 
-      const doneList = state.records[selectedDate] || [];
-      const total = state.tasks.length;
-      const doneCount = state.tasks.filter(t => doneList.includes(t.id)).length;
-      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      const s = calcDayScore(selectedDate);
+      document.getElementById('normalCount').textContent = `${s.normalDone}/${s.normalTotal}`;
+      document.getElementById('progressPct').textContent = `${s.totalScore} 分${s.extraScore > 0 ? ' (含加分)' : ''}`;
 
-      document.getElementById('progressPct').textContent = `${doneCount}/${total} (${pct}%)`;
-      document.getElementById('progressFill').style.width = `${pct}%`;
-      document.getElementById('progressText').textContent = pct === 100 && total > 0 ? '🌕 滿月達成！太棒了' : '今日月光進度';
+      const fill = document.getElementById('progressFill');
+      fill.style.width = `${Math.min(s.totalScore, 100)}%`;
+      fill.classList.toggle('super', s.totalScore >= 120);
 
-      const listEl = document.getElementById('taskList');
-      listEl.innerHTML = '';
-      if (!total) {
-        listEl.innerHTML = '<div class="empty">還沒有任務喔，在下面新增一個吧 🌙</div>';
+      const pText = document.getElementById('progressText');
+      if (s.totalScore >= 120) {
+        pText.textContent = '👑 超越滿月！120 分超棒日';
+      } else if (s.baseScore === 100) {
+        pText.textContent = '🌕 滿月達成！可以挑戰加分項喔';
       } else {
-        state.tasks.forEach(task => {
-          const isDone = doneList.includes(task.id);
-          const item = document.createElement('div');
-          item.className = `task-item${isDone ? ' done' : ''}`;
-          item.innerHTML = `
-            <div class="check-circle">${isDone ? '✓' : ''}</div>
-            <div class="task-info">
-              <div class="task-title">${escapeHtml(task.title)}</div>
-              <span class="task-tag">${escapeHtml(task.tag)}</span>
-            </div>
-            <button class="del-btn" aria-label="刪除">✕</button>
-          `;
-          item.addEventListener('click', (e) => {
-            if (e.target.classList.contains('del-btn')) {
-              e.stopPropagation();
-              state.tasks = state.tasks.filter(t => t.id !== task.id);
-              save();
-              sfxClick();
-              render();
-              return;
-            }
-            const cur = state.records[selectedDate] || [];
-            if (cur.includes(task.id)) {
-              state.records[selectedDate] = cur.filter(id => id !== task.id);
-              sfxUncheck();
-            } else {
-              state.records[selectedDate] = [...cur, task.id];
-              const nowDone = state.tasks.filter(t => state.records[selectedDate].includes(t.id)).length;
-              if (nowDone === state.tasks.length) {
-                sfxCompleteAll();
-                showToast('🌕 今日任務全部達成！');
-              } else {
-                sfxCheck();
-              }
-            }
-            save();
-            render();
-          });
-          listEl.appendChild(item);
-        });
+        pText.textContent = '今日月光進度';
+      }
+
+      const doneList = state.records[selectedDate] || [];
+      const normalEl = document.getElementById('taskList');
+      const bonusEl = document.getElementById('bonusList');
+      normalEl.innerHTML = '';
+      bonusEl.innerHTML = '';
+
+      const normalTasks = state.tasks.filter(t => !t.isBonus);
+      const bonusTasks = state.tasks.filter(t => t.isBonus);
+
+      if (!normalTasks.length) {
+        normalEl.innerHTML = '<div class="empty">還沒有日常任務喔，在下面新增一個吧 🌙</div>';
+      } else {
+        normalTasks.forEach(t => normalEl.appendChild(buildTaskElement(t, doneList.includes(t.id))));
+      }
+
+      if (!bonusTasks.length) {
+        bonusEl.innerHTML = '<div class="empty">勾選下方「👑 設為加分項」就能新增囉</div>';
+      } else {
+        bonusTasks.forEach(t => bonusEl.appendChild(buildTaskElement(t, doneList.includes(t.id))));
       }
 
       renderCalendar();
@@ -637,11 +773,27 @@
 
       for (let day = 1; day <= daysInMonth; day++) {
         const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const doneCount = state.tasks.filter(t => (state.records[ds] || []).includes(t.id)).length;
-        const isFull = state.tasks.length > 0 && doneCount === state.tasks.length;
+        const s = calcDayScore(ds);
+
+        let cls = 'cal-day';
+        let icon = '';
+        if (ds === selectedDate) cls += ' selected';
+        if (s.totalScore >= 120) {
+          cls += ' super';
+          icon = '👑';
+        } else if (s.normalTotal > 0 && s.baseScore === 100) {
+          cls += ' full';
+          icon = '🌕';
+        } else if (s.bonusDone > 0 && s.normalDone === 0) {
+          cls += ' super';
+          icon = '🌟';
+        } else if (s.normalDone > 0) {
+          icon = '✨';
+        }
+
         const cell = document.createElement('div');
-        cell.className = `cal-day${ds === selectedDate ? ' selected' : ''}${isFull ? ' full' : ''}`;
-        cell.innerHTML = `<span>${day}</span><span class="dot">${isFull ? '🌕' : (doneCount > 0 ? '✨' : '')}</span>`;
+        cell.className = cls;
+        cell.innerHTML = `<span>${day}</span><span class="dot">${icon}</span>`;
         cell.addEventListener('click', () => {
           sfxClick();
           selectedDate = ds;
@@ -658,93 +810,4 @@
 
     function shiftDate(delta) {
       const [y, m, d] = selectedDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + delta);
-      selectedDate = formatDate(dt);
-      sfxClick();
-      render();
-    }
-
-    function switchTab(tab) {
-      document.getElementById('viewToday').classList.toggle('hidden', tab !== 'today');
-      document.getElementById('viewCalendar').classList.toggle('hidden', tab !== 'calendar');
-      document.getElementById('viewSettings').classList.toggle('hidden', tab !== 'settings');
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    }
-
-    document.getElementById('soundBtn').addEventListener('click', () => {
-      state.sound = !state.sound;
-      save();
-      if (state.sound) sfxClick();
-      render();
-    });
-
-    document.getElementById('prevDay').addEventListener('click', () => shiftDate(-1));
-    document.getElementById('nextDay').addEventListener('click', () => shiftDate(1));
-
-    document.getElementById('addTaskBtn').addEventListener('click', () => {
-      const input = document.getElementById('newTaskInput');
-      const title = input.value.trim();
-      if (!title) return;
-      state.tasks.push({
-        id: 't' + Date.now(),
-        title,
-        tag: document.getElementById('newTaskTag').value
-      });
-      input.value = '';
-      save();
-      sfxCheck();
-      render();
-    });
-
-    document.getElementById('prevMonth').addEventListener('click', () => {
-      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1);
-      sfxClick();
-      renderCalendar();
-    });
-
-    document.getElementById('nextMonth').addEventListener('click', () => {
-      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1);
-      sfxClick();
-      renderCalendar();
-    });
-
-    document.querySelectorAll('.nav-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        sfxClick();
-        switchTab(btn.dataset.tab);
-      });
-    });
-
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `lune-daily-backup-${todayStr()}.json`;
-      a.click();
-      showToast('已匯出備份檔');
-    });
-
-    document.getElementById('importInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (Array.isArray(data.tasks) && typeof data.records === 'object') {
-            state = data;
-            save();
-            render();
-            showToast('備份還原成功 ✨');
-          }
-        } catch {
-          showToast('檔案格式不正確');
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    render();
-  </script>
-</body>
-</html>
+      const dt = new Date(y, m
