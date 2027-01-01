@@ -400,4 +400,550 @@
       margin: 0 auto;
     }
 
-    .nav
+    .nav-item {
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 16px;
+      border-radius: 14px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-item span:first-child {
+      font-size: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 12px) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(59, 53, 86, 0.92);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>LUNÉ's Daily 🌙</h1>
+        <p>今天也要閃閃發光地完成小目標 ✨</p>
+      </div>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="切換音效">🔊</button>
+    </header>
+
+    <!-- 今日頁面 -->
+    <section id="viewToday">
+      <div class="card">
+        <div class="date-bar">
+          <button id="prevDay" class="icon-btn" type="button" style="width:34px;height:34px;font-size:14px;">◀</button>
+          <div>
+            <div id="dateLabel" class="date-label"></div>
+            <div id="dateSub" class="date-sub"></div>
+          </div>
+          <button id="nextDay" class="icon-btn" type="button" style="width:34px;height:34px;font-size:14px;">▶</button>
+        </div>
+        <div class="progress-head">
+          <span id="progressText">今日月光進度</span>
+          <span id="progressPct">0 分</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🌙 日常必做（滿分 100 分）</span>
+          <span id="normalCount">0/0</span>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </div>
+
+      <div class="card bonus-card">
+        <div class="section-title bonus-title">
+          <span>👑 額外加分挑戰（有做 +20 分，不強迫）</span>
+        </div>
+        <div id="bonusList" class="task-list"></div>
+      </div>
+
+      <div class="card add-row">
+        <div class="add-inputs">
+          <input id="newTaskInput" type="text" placeholder="新增任務（例如：多散步10分鐘）" />
+          <button id="addTaskBtn" class="primary-btn" type="button">新增</button>
+        </div>
+        <div class="add-inputs">
+          <select id="newTaskTag" style="flex:1;">
+            <option value="🌙 日常習慣">🌙 日常習慣</option>
+            <option value="✨ 自我成長">✨ 自我成長</option>
+            <option value="🐾 運動健康">🐾 運動健康</option>
+            <option value="💫 追星充電">💫 追星充電</option>
+          </select>
+          <label class="bonus-check-label">
+            <input id="isBonusCheck" type="checkbox" />
+            <span>👑 設為加分項</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 月曆頁面 -->
+    <section id="viewCalendar" class="hidden">
+      <div class="card">
+        <div class="date-bar">
+          <button id="prevMonth" class="icon-btn" type="button" style="width:34px;height:34px;font-size:14px;">◀</button>
+          <div id="monthLabel" class="date-label"></div>
+          <button id="nextMonth" class="icon-btn" type="button" style="width:34px;height:34px;font-size:14px;">▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6;">
+          👑 120分超棒日 🌕 100分滿月 ✨ 部分完成 🌟 只做加分項
+        </p>
+      </div>
+    </section>
+
+    <!-- 備份設定頁面 -->
+    <section id="viewSettings" class="hidden">
+      <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-weight:700;font-size:15px;">☁️ 資料備份與還原</div>
+        <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.5;">
+          所有打卡紀錄都會自動保存在手機裡。想換手機或留存紀錄時，可以隨時匯出備份檔。
+        </p>
+        <button id="exportBtn" class="primary-btn" type="button">匯出紀錄（JSON 備份檔）</button>
+        <label class="icon-btn" style="width:100%;font-size:14px;font-weight:700;color:var(--primary);">
+          匯入備份檔
+          <input id="importInput" type="file" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav-bar">
+    <button class="nav-item active" type="button" data-tab="today"><span>🌙</span><span>今日打卡</span></button>
+    <button class="nav-item" type="button" data-tab="calendar"><span>📅</span><span>月曆紀錄</span></button>
+    <button class="nav-item" type="button" data-tab="settings"><span>⚙️</span><span>備份</span></button>
+  </nav>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const STORAGE_KEY = 'lune_daily_tracker_v1';
+    const defaultState = {
+      sound: true,
+      tasks: [
+        { id: 't1', title: '喝夠 1500cc 水', tag: '🐾 運動健康', isBonus: false },
+        { id: 't2', title: '伸展或活動 15 分鐘', tag: '🐾 運動健康', isBonus: false },
+        { id: 't3', title: '睡前閱讀或學外語', tag: '✨ 自我成長', isBonus: false },
+        { id: 'b1', title: '額外多挑戰一件小事 ✨', tag: '👑 加分挑戰', isBonus: true }
+      ],
+      records: {}
+    };
+
+    let state;
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && Array.isArray(saved.tasks) && typeof saved.records === 'object' && saved.records !== null) {
+        state = {
+          sound: typeof saved.sound === 'boolean' ? saved.sound : true,
+          tasks: saved.tasks.map(t => ({
+            id: t.id || ('t' + Math.random()),
+            title: String(t.title || ''),
+            tag: String(t.tag || '🌙 日常習慣'),
+            isBonus: Boolean(t.isBonus)
+          })),
+          records: saved.records
+        };
+      } else {
+        state = JSON.parse(JSON.stringify(defaultState));
+      }
+    } catch (e) {
+      state = JSON.parse(JSON.stringify(defaultState));
+    }
+
+    const todayStr = () => formatDate(new Date());
+    function formatDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    let selectedDate = todayStr();
+    let calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    let audioCtx;
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, start = 0, type = 'sine', vol = 0.12) {
+      if (!state.sound) return;
+      try {
+        const ctx = getCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + start);
+        gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + start);
+        osc.stop(ctx.currentTime + start + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function sfxCheck() {
+      playTone(660, 0.09, 0, 'triangle', 0.13);
+      playTone(880, 0.14, 0.07, 'sine', 0.14);
+    }
+    function sfxUncheck() {
+      playTone(520, 0.08, 0, 'sine', 0.09);
+      playTone(390, 0.12, 0.06, 'sine', 0.07);
+    }
+    function sfxClick() {
+      playTone(720, 0.05, 0, 'triangle', 0.06);
+    }
+    function sfxCompleteAll() {
+      [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((n, i) => {
+        playTone(n, 0.2, i * 0.07, 'triangle', 0.12);
+      });
+    }
+    function sfxSuper120() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((n, i) => {
+        playTone(n, 0.25, i * 0.065, 'triangle', 0.13);
+      });
+    }
+
+    function calcDayScore(ds) {
+      const doneList = Array.isArray(state.records[ds]) ? state.records[ds] : [];
+      const normalTasks = state.tasks.filter(t => !t.isBonus);
+      const bonusTasks = state.tasks.filter(t => t.isBonus);
+
+      const normalDone = normalTasks.filter(t => doneList.includes(t.id)).length;
+      const bonusDone = bonusTasks.filter(t => doneList.includes(t.id)).length;
+
+      const baseScore = normalTasks.length ? Math.round((normalDone / normalTasks.length) * 100) : 0;
+      const extraScore = bonusDone > 0 ? 20 : 0;
+      return {
+        normalTotal: normalTasks.length,
+        normalDone,
+        bonusTotal: bonusTasks.length,
+        bonusDone,
+        baseScore,
+        extraScore,
+        totalScore: baseScore + extraScore
+      };
+    }
+
+    function buildTaskElement(task, isDone) {
+      const item = document.createElement('div');
+      item.className = `task-item${task.isBonus ? ' bonus-item' : ''}${isDone ? ' done' : ''}`;
+      item.innerHTML = `
+        <div class="check-circle">${isDone ? (task.isBonus ? '👑' : '✓') : ''}</div>
+        <div class="task-info">
+          <div class="task-title">${escapeHtml(task.title)}</div>
+          <span class="task-tag${task.isBonus ? ' bonus-tag' : ''}">${task.isBonus ? '👑 +20分加分項' : escapeHtml(task.tag)}</span>
+        </div>
+        <button class="del-btn" type="button" aria-label="刪除">✕</button>
+      `;
+      item.addEventListener('click', (e) => {
+        if (e.target.classList.contains('del-btn')) {
+          e.stopPropagation();
+          state.tasks = state.tasks.filter(t => t.id !== task.id);
+          save();
+          sfxClick();
+          render();
+          return;
+        }
+        const cur = Array.isArray(state.records[selectedDate]) ? state.records[selectedDate] : [];
+        if (cur.includes(task.id)) {
+          state.records[selectedDate] = cur.filter(id => id !== task.id);
+          sfxUncheck();
+        } else {
+          state.records[selectedDate] = [...cur, task.id];
+          const s = calcDayScore(selectedDate);
+          if (s.totalScore >= 120) {
+            sfxSuper120();
+            showToast('👑 太厲害了！今日 120 分突破滿月！');
+          } else if (s.baseScore === 100 && !task.isBonus) {
+            sfxCompleteAll();
+            showToast('🌕 今日日常任務 100% 達成！');
+          } else if (task.isBonus) {
+            sfxCompleteAll();
+            showToast('🌟 額外加分 +20 分！');
+          } else {
+            sfxCheck();
+          }
+        }
+        save();
+        render();
+      });
+      return item;
+    }
+
+    function render() {
+      const soundBtn = document.getElementById('soundBtn');
+      if (soundBtn) soundBtn.textContent = state.sound ? '🔊' : '🔇';
+
+      const [y, m, d] = selectedDate.split('-');
+      const dateLabel = document.getElementById('dateLabel');
+      const dateSub = document.getElementById('dateSub');
+      if (dateLabel) dateLabel.textContent = `${y}年 ${Number(m)}月 ${Number(d)}日`;
+      if (dateSub) dateSub.textContent = selectedDate === todayStr() ? '今天 ✨' : '歷史補打卡模式';
+
+      const s = calcDayScore(selectedDate);
+      const normalCount = document.getElementById('normalCount');
+      const progressPct = document.getElementById('progressPct');
+      if (normalCount) normalCount.textContent = `${s.normalDone}/${s.normalTotal}`;
+      if (progressPct) progressPct.textContent = `${s.totalScore} 分${s.extraScore > 0 ? ' (含加分)' : ''}`;
+
+      const fill = document.getElementById('progressFill');
+      if (fill) {
+        fill.style.width = `${Math.min(s.totalScore, 100)}%`;
+        fill.classList.toggle('super', s.totalScore >= 120);
+      }
+
+      const pText = document.getElementById('progressText');
+      if (pText) {
+        if (s.totalScore >= 120) {
+          pText.textContent = '👑 超越滿月！120 分超棒日';
+        } else if (s.baseScore === 100) {
+          pText.textContent = '🌕 滿月達成！可以挑戰加分項喔';
+        } else {
+          pText.textContent = '今日月光進度';
+        }
+      }
+
+      const doneList = Array.isArray(state.records[selectedDate]) ? state.records[selectedDate] : [];
+      const normalEl = document.getElementById('taskList');
+      const bonusEl = document.getElementById('bonusList');
+      if (normalEl) {
+        normalEl.innerHTML = '';
+        const normalTasks = state.tasks.filter(t => !t.isBonus);
+        if (!normalTasks.length) {
+          normalEl.innerHTML = '<div class="empty">還沒有日常任務喔，在下面新增一個吧 🌙</div>';
+        } else {
+          normalTasks.forEach(t => normalEl.appendChild(buildTaskElement(t, doneList.includes(t.id))));
+        }
+      }
+
+      if (bonusEl) {
+        bonusEl.innerHTML = '';
+        const bonusTasks = state.tasks.filter(t => t.isBonus);
+        if (!bonusTasks.length) {
+          bonusEl.innerHTML = '<div class="empty">勾選下方「👑 設為加分項」就能新增囉</div>';
+        } else {
+          bonusTasks.forEach(t => bonusEl.appendChild(buildTaskElement(t, doneList.includes(t.id))));
+        }
+      }
+
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const y = calMonth.getFullYear();
+      const m = calMonth.getMonth();
+      const monthLabel = document.getElementById('monthLabel');
+      const grid = document.getElementById('calGrid');
+      if (!monthLabel || !grid) return;
+
+      monthLabel.textContent = `${y}年 ${m + 1}月`;
+      grid.innerHTML = ['日','一','二','三','四','五','六'].map(w => `<div class="cal-head">${w}</div>`).join('');
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const s = calcDayScore(ds);
+
+        let cls = 'cal-day';
+        let icon = '';
+        if (ds === selectedDate) cls += ' selected';
+        if (s.totalScore >= 120) {
+          cls += ' super';
+          icon = '👑';
+        } else if (s.normalTotal > 0 && s.baseScore === 100) {
+          cls += ' full';
+          icon = '🌕';
+        } else if (s.bonusDone > 0 && s.normalDone === 0) {
+          cls += ' super';
+          icon = '🌟';
+        } else if (s.normalDone > 0) {
+          icon = '✨';
+        }
+
+        const cell = document.createElement('div');
+        cell.className = cls;
+        cell.innerHTML = `<span>${day}</span><span class="dot">${icon}</span>`;
+        cell.addEventListener('click', () => {
+          sfxClick();
+          selectedDate = ds;
+          switchTab('today');
+          render();
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function shiftDate(delta) {
+      const [y, m, d] = selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      selectedDate = formatDate(dt);
+      sfxClick();
+      render();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('viewToday').classList.toggle('hidden', tab !== 'today');
+      document.getElementById('viewCalendar').classList.toggle('hidden', tab !== 'calendar');
+      document.getElementById('viewSettings').classList.toggle('hidden', tab !== 'settings');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    }
+
+    document.getElementById('soundBtn')?.addEventListener('click', () => {
+      state.sound = !state.sound;
+      save();
+      if (state.sound) sfxClick();
+      render();
+    });
+
+    document.getElementById('prevDay')?.addEventListener('click', () => shiftDate(-1));
+    document.getElementById('nextDay')?.addEventListener('click', () => shiftDate(1));
+
+    document.getElementById('addTaskBtn')?.addEventListener('click', () => {
+      const input = document.getElementById('newTaskInput');
+      const title = input.value.trim();
+      if (!title) {
+        showToast('請先輸入任務名稱喔 ✨');
+        return;
+      }
+      const isBonus = document.getElementById('isBonusCheck')?.checked || false;
+      const tagSel = document.getElementById('newTaskTag');
+      state.tasks.push({
+        id: 't' + Date.now(),
+        title,
+        tag: isBonus ? '👑 加分挑戰' : (tagSel ? tagSel.value : '🌙 日常習慣'),
+        isBonus
+      });
+      input.value = '';
+      if (document.getElementById('isBonusCheck')) document.getElementById('isBonusCheck').checked = false;
+      save();
+      sfxCheck();
+      render();
+      showToast('已新增任務！');
+    });
+
+    document.getElementById('prevMonth')?.addEventListener('click', () => {
+      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1);
+      sfxClick();
+      renderCalendar();
+    });
+
+    document.getElementById('nextMonth')?.addEventListener('click', () => {
+      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1);
+      sfxClick();
+      renderCalendar();
+    });
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    document.getElementById('exportBtn')?.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `lune-daily-backup-${todayStr()}.json`;
+      a.click();
+      showToast('已匯出備份檔');
+    });
+
+    document.getElementById('importInput')?.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.tasks) && typeof data.records === 'object') {
+            state = data;
+            save();
+            render();
+            showToast('備份還原成功 ✨');
+          }
+        } catch {
+          showToast('檔案格式不正確');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    render();
+  </script>
+</body>
+</html>
