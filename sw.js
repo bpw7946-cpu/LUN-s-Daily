@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lune-daily-v5';
+const CACHE_NAME = 'lune-daily-v7';
 const ASSETS = [
   './',
   './index.html',
