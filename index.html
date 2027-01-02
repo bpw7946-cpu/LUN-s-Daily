@@ -21,6 +21,8 @@
       --primary-soft: #ebe7ff;
       --gold: #f59e0b;
       --gold-soft: #fef3c7;
+      --memo: #0ea5e9;
+      --memo-soft: #e0f2fe;
       --text: #3b3556;
       --muted: #8a83a6;
       --border: rgba(139, 124, 246, 0.16);
@@ -99,14 +101,14 @@
       box-shadow: var(--shadow);
     }
 
+    .card.memo-card {
+      background: linear-gradient(145deg, rgba(240, 249, 255, 0.94), rgba(248, 245, 255, 0.92));
+      border-color: rgba(14, 165, 233, 0.25);
+    }
+
     .card.bonus-card {
       background: linear-gradient(145deg, rgba(255, 251, 235, 0.92), rgba(255, 245, 250, 0.92));
       border-color: rgba(245, 158, 11, 0.28);
-    }
-
-    .card.memo-card {
-      background: linear-gradient(145deg, rgba(255, 241, 246, 0.95), rgba(255, 255, 255, 0.92));
-      border-color: rgba(244, 114, 182, 0.32);
     }
 
     .section-title {
@@ -119,45 +121,12 @@
       justify-content: space-between;
     }
 
+    .section-title.memo-title {
+      color: #0369a1;
+    }
+
     .section-title.bonus-title {
       color: #b45309;
-    }
-
-    .section-title.memo-title {
-      color: #be185d;
-      margin-bottom: 4px;
-    }
-
-    .memo-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 0 0 12px 2px;
-      line-height: 1.5;
-    }
-
-    .memo-add {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 12px;
-    }
-
-    .memo-btn {
-      border: none;
-      background: linear-gradient(135deg, #f472b6, #fb923c);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 11px 16px;
-      border-radius: 14px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.3);
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-
-    .memo-btn:active {
-      transform: scale(0.96);
     }
 
     .date-bar {
@@ -236,6 +205,15 @@
       border-color: rgba(167, 139, 250, 0.35);
     }
 
+    .task-item.memo-item {
+      border-color: rgba(14, 165, 233, 0.28);
+    }
+
+    .task-item.memo-item.done {
+      background: linear-gradient(90deg, #e0f2fe, #f0f9ff);
+      border-color: rgba(14, 165, 233, 0.4);
+    }
+
     .task-item.bonus-item {
       border-color: rgba(245, 158, 11, 0.3);
     }
@@ -243,15 +221,6 @@
     .task-item.bonus-item.done {
       background: linear-gradient(90deg, #fef3c7, #fce7f3);
       border-color: rgba(245, 158, 11, 0.5);
-    }
-
-    .task-item.memo-item {
-      border-color: rgba(244, 114, 182, 0.3);
-    }
-
-    .task-item.memo-item.done {
-      background: linear-gradient(90deg, #fdf2f8, #fff7ed);
-      border-color: rgba(244, 114, 182, 0.45);
     }
 
     .check-circle {
@@ -268,13 +237,13 @@
       background: #fff;
     }
 
-    .task-item.bonus-item .check-circle {
-      border-color: #fcd34d;
+    .task-item.memo-item .check-circle {
+      border-radius: 8px;
+      border-color: #7dd3fc;
     }
 
-    .task-item.memo-item .check-circle {
-      border-color: #f9a8d4;
-      border-radius: 9px;
+    .task-item.bonus-item .check-circle {
+      border-color: #fcd34d;
     }
 
     .task-item.done .check-circle {
@@ -283,14 +252,14 @@
       color: #fff;
     }
 
-    .task-item.bonus-item.done .check-circle {
-      background: linear-gradient(135deg, #f59e0b, #f472b6);
+    .task-item.memo-item.done .check-circle {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
       border-color: transparent;
       color: #fff;
     }
 
-    .task-item.memo-item.done .check-circle {
-      background: linear-gradient(135deg, #f472b6, #fb923c);
+    .task-item.bonus-item.done .check-circle {
+      background: linear-gradient(135deg, #f59e0b, #f472b6);
       border-color: transparent;
       color: #fff;
     }
@@ -322,14 +291,14 @@
       font-weight: 600;
     }
 
+    .task-tag.memo-tag {
+      background: var(--memo-soft);
+      color: #0369a1;
+    }
+
     .task-tag.bonus-tag {
       background: var(--gold-soft);
       color: #b45309;
-    }
-
-    .task-tag.memo-tag {
-      background: #fce7f3;
-      color: #be185d;
     }
 
     .del-btn {
@@ -367,6 +336,7 @@
 
     input[type="text"] {
       flex: 1;
+      min-width: 0;
     }
 
     .bonus-check-label {
@@ -394,6 +364,12 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(139, 124, 246, 0.3);
       touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .primary-btn.memo-btn {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
     }
 
     .primary-btn:active {
@@ -499,7 +475,7 @@
       text-align: center;
       color: var(--muted);
       font-size: 13px;
-      padding: 12px 0;
+      padding: 10px 0;
     }
 
     .toast {
@@ -532,7 +508,6 @@
       <div class="brand">
         <h1>LUNÉ's Daily 🌙</h1>
         <p>今天也要閃閃發光地完成小目標 ✨</p>
-        <p style="font-size:10px;color:#c4b5fd;">v2 · 今日必做＋加分疊加</p>
       </div>
       <button id="soundBtn" class="icon-btn" type="button" aria-label="切換音效">🔊</button>
     </header>
@@ -557,16 +532,16 @@
         </div>
       </div>
 
+      <!-- 新增：僅限今日必做（備忘錄） -->
       <div class="card memo-card">
         <div class="section-title memo-title">
-          <span id="memoTitle">📌 今日必做</span>
+          <span>📝 僅限今日必做（備忘錄，不計分）</span>
           <span id="memoCount">0/0</span>
         </div>
-        <p id="memoSub" class="memo-sub">僅限今天的備忘事項，不算每日任務、不計分，也不會自動帶到明天。</p>
-        <div id="memoList" class="task-list"></div>
-        <div class="memo-add">
-          <input id="newMemoInput" type="text" placeholder="新增今日必做（例如：領包裹）" />
-          <button id="addMemoBtn" class="memo-btn" type="button">新增</button>
+        <div id="memoList" class="task-list" style="margin-bottom: 10px;"></div>
+        <div class="add-inputs">
+          <input id="newMemoInput" type="text" placeholder="只限今天的待辦（例如：去領包裹）" />
+          <button id="addMemoBtn" class="primary-btn memo-btn" type="button">加入</button>
         </div>
       </div>
 
@@ -580,15 +555,15 @@
 
       <div class="card bonus-card">
         <div class="section-title bonus-title">
-          <span>👑 額外加分挑戰（每完成一個 +20 分，可疊加）</span>
-          <span id="bonusCount">0/0</span>
+          <span>👑 額外加分挑戰（每完成 1 項 +20 分，可疊加）</span>
+          <span id="bonusScoreBadge">+0分</span>
         </div>
         <div id="bonusList" class="task-list"></div>
       </div>
 
       <div class="card add-row">
         <div class="add-inputs">
-          <input id="newTaskInput" type="text" placeholder="新增任務（例如：多散步10分鐘）" />
+          <input id="newTaskInput" type="text" placeholder="新增固定任務（例如：多散步10分鐘）" />
           <button id="addTaskBtn" class="primary-btn" type="button">新增</button>
         </div>
         <div class="add-inputs">
@@ -616,7 +591,7 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <p style="font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6;">
-          👑 超越滿月（100分以上） 🌕 100分滿月 ✨ 部分完成 🌟 只做加分項
+          👑 120分以上超棒日 🌕 100分滿月 ✨ 部分完成 🌟 只做加分項
         </p>
       </div>
     </section>
@@ -626,7 +601,7 @@
       <div class="card" style="display:flex;flex-direction:column;gap:10px;">
         <div style="font-weight:700;font-size:15px;">☁️ 資料備份與還原</div>
         <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.5;">
-          所有打卡紀錄都會自動保存在手機裡。想換手機或留存紀錄時，可以隨時匯出備份檔。
+          所有打卡紀錄與今日備忘錄都會自動保存在手機裡。想換手機或留存紀錄時，可以隨時匯出備份檔。
         </p>
         <button id="exportBtn" class="primary-btn" type="button">匯出紀錄（JSON 備份檔）</button>
         <label class="icon-btn" style="width:100%;font-size:14px;font-weight:700;color:var(--primary);">
@@ -660,26 +635,8 @@
         { id: 'b1', title: '額外多挑戰一件小事 ✨', tag: '👑 加分挑戰', isBonus: true }
       ],
       records: {},
-      // 僅限單日必做備忘：以日期為 key，例如 { '2027-01-02': [{ id, title, done }] }
-      // 不屬於每日任務，不影響分數與月曆，也不會自動延續到隔天。
-      todayMemos: {}
+      memos: {} // 格式: { '2027-01-02': [{ id, title, done }] }
     };
-
-    function sanitizeMemos(raw) {
-      const out = {};
-      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
-      Object.entries(raw).forEach(([date, items]) => {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(items)) return;
-        out[date] = items
-          .filter(item => item && String(item.title || '').trim())
-          .map(item => ({
-            id: String(item.id || ('m' + Math.random())),
-            title: String(item.title).trim(),
-            done: Boolean(item.done)
-          }));
-      });
-      return out;
-    }
 
     let state;
     try {
@@ -694,7 +651,7 @@
             isBonus: Boolean(t.isBonus)
           })),
           records: saved.records,
-          todayMemos: sanitizeMemos(saved.todayMemos)
+          memos: (saved.memos && typeof saved.memos === 'object') ? saved.memos : {}
         };
       } else {
         state = JSON.parse(JSON.stringify(defaultState));
@@ -781,7 +738,8 @@
       const bonusDone = bonusTasks.filter(t => doneList.includes(t.id)).length;
 
       const baseScore = normalTasks.length ? Math.round((normalDone / normalTasks.length) * 100) : 0;
-      const extraScore = bonusDone * 20; // 每完成一個加分項 +20 分，可疊加
+      // 修正：每個加分項皆 +20 分，可無限疊加
+      const extraScore = bonusDone * 20;
       return {
         normalTotal: normalTasks.length,
         normalDone,
@@ -791,6 +749,36 @@
         extraScore,
         totalScore: baseScore + extraScore
       };
+    }
+
+    function buildMemoElement(memo) {
+      const item = document.createElement('div');
+      item.className = `task-item memo-item${memo.done ? ' done' : ''}`;
+      item.innerHTML = `
+        <div class="check-circle">${memo.done ? '✓' : ''}</div>
+        <div class="task-info">
+          <div class="task-title">${escapeHtml(memo.title)}</div>
+          <span class="task-tag memo-tag">📝 僅限今日</span>
+        </div>
+        <button class="del-btn" type="button" aria-label="刪除">✕</button>
+      `;
+      item.addEventListener('click', (e) => {
+        const list = Array.isArray(state.memos[selectedDate]) ? state.memos[selectedDate] : [];
+        if (e.target.classList.contains('del-btn')) {
+          e.stopPropagation();
+          state.memos[selectedDate] = list.filter(m => m.id !== memo.id);
+          save();
+          sfxClick();
+          render();
+          return;
+        }
+        memo.done = !memo.done;
+        if (memo.done) sfxCheck();
+        else sfxUncheck();
+        save();
+        render();
+      });
+      return item;
     }
 
     function buildTaskElement(task, isDone) {
@@ -820,62 +808,18 @@
         } else {
           state.records[selectedDate] = [...cur, task.id];
           const s = calcDayScore(selectedDate);
-          if (s.baseScore === 100 && s.bonusDone > 0) {
+          if (s.totalScore >= 120) {
             sfxSuper120();
-            showToast(`👑 太厲害了！今日 ${s.totalScore} 分，超越滿月！`);
+            showToast(`👑 太厲害了！今日已達 ${s.totalScore} 分！`);
           } else if (s.baseScore === 100 && !task.isBonus) {
             sfxCompleteAll();
             showToast('🌕 今日日常任務 100% 達成！');
           } else if (task.isBonus) {
             sfxCompleteAll();
-            showToast(`🌟 額外加分 +20 分！現在 ${s.totalScore} 分`);
+            showToast(`🌟 額外加分 +20 分！（目前加分 +${s.extraScore}）`);
           } else {
             sfxCheck();
           }
-        }
-        save();
-        render();
-      });
-      return item;
-    }
-
-    function getMemos(ds) {
-      if (!state.todayMemos || typeof state.todayMemos !== 'object') state.todayMemos = {};
-      if (!Array.isArray(state.todayMemos[ds])) state.todayMemos[ds] = [];
-      return state.todayMemos[ds];
-    }
-
-    function buildMemoElement(memo) {
-      const item = document.createElement('div');
-      item.className = `task-item memo-item${memo.done ? ' done' : ''}`;
-      item.innerHTML = `
-        <div class="check-circle">${memo.done ? '✓' : ''}</div>
-        <div class="task-info">
-          <div class="task-title">${escapeHtml(memo.title)}</div>
-          <span class="task-tag memo-tag">📌 僅限這天・不計分</span>
-        </div>
-        <button class="del-btn" type="button" aria-label="刪除">✕</button>
-      `;
-      item.addEventListener('click', (e) => {
-        const memos = getMemos(selectedDate);
-        if (e.target.classList.contains('del-btn')) {
-          e.stopPropagation();
-          state.todayMemos[selectedDate] = memos.filter(m => m.id !== memo.id);
-          save();
-          sfxClick();
-          render();
-          return;
-        }
-        memo.done = !memo.done;
-        if (memo.done) {
-          if (memos.length && memos.every(m => m.done)) {
-            sfxCompleteAll();
-            showToast('📌 這天的必做事項全部完成！');
-          } else {
-            sfxCheck();
-          }
-        } else {
-          sfxUncheck();
         }
         save();
         render();
@@ -895,19 +839,21 @@
 
       const s = calcDayScore(selectedDate);
       const normalCount = document.getElementById('normalCount');
+      const bonusScoreBadge = document.getElementById('bonusScoreBadge');
       const progressPct = document.getElementById('progressPct');
       if (normalCount) normalCount.textContent = `${s.normalDone}/${s.normalTotal}`;
-      if (progressPct) progressPct.textContent = `${s.totalScore} 分${s.extraScore > 0 ? ` (含加分 +${s.extraScore})` : ''}`;
+      if (bonusScoreBadge) bonusScoreBadge.textContent = `+${s.extraScore}分`;
+      if (progressPct) progressPct.textContent = `${s.totalScore} 分${s.extraScore > 0 ? ` (含+${s.extraScore})` : ''}`;
 
       const fill = document.getElementById('progressFill');
       if (fill) {
         fill.style.width = `${Math.min(s.totalScore, 100)}%`;
-        fill.classList.toggle('super', s.totalScore > 100);
+        fill.classList.toggle('super', s.totalScore >= 120);
       }
 
       const pText = document.getElementById('progressText');
       if (pText) {
-        if (s.totalScore > 100) {
+        if (s.totalScore >= 120) {
           pText.textContent = `👑 超越滿月！${s.totalScore} 分超棒日`;
         } else if (s.baseScore === 100) {
           pText.textContent = '🌕 滿月達成！可以挑戰加分項喔';
@@ -916,6 +862,22 @@
         }
       }
 
+      // 渲染今日備忘錄
+      const memoList = Array.isArray(state.memos[selectedDate]) ? state.memos[selectedDate] : [];
+      const memoDone = memoList.filter(m => m.done).length;
+      const memoCountEl = document.getElementById('memoCount');
+      const memoEl = document.getElementById('memoList');
+      if (memoCountEl) memoCountEl.textContent = `${memoDone}/${memoList.length}`;
+      if (memoEl) {
+        memoEl.innerHTML = '';
+        if (!memoList.length) {
+          memoEl.innerHTML = '<div class="empty">今天沒有臨時備忘錄，有想到什麼再記下來吧 📝</div>';
+        } else {
+          memoList.forEach(memo => memoEl.appendChild(buildMemoElement(memo)));
+        }
+      }
+
+      // 渲染固定任務與加分項
       const doneList = Array.isArray(state.records[selectedDate]) ? state.records[selectedDate] : [];
       const normalEl = document.getElementById('taskList');
       const bonusEl = document.getElementById('bonusList');
@@ -929,8 +891,6 @@
         }
       }
 
-      const bonusCount = document.getElementById('bonusCount');
-      if (bonusCount) bonusCount.textContent = `${s.bonusDone}/${s.bonusTotal}（+${s.extraScore} 分）`;
       if (bonusEl) {
         bonusEl.innerHTML = '';
         const bonusTasks = state.tasks.filter(t => t.isBonus);
@@ -938,28 +898,6 @@
           bonusEl.innerHTML = '<div class="empty">勾選下方「👑 設為加分項」就能新增囉</div>';
         } else {
           bonusTasks.forEach(t => bonusEl.appendChild(buildTaskElement(t, doneList.includes(t.id))));
-        }
-      }
-
-      const memoEl = document.getElementById('memoList');
-      const memoCount = document.getElementById('memoCount');
-      const memoTitle = document.getElementById('memoTitle');
-      const memoSub = document.getElementById('memoSub');
-      const memos = getMemos(selectedDate);
-      const isToday = selectedDate === todayStr();
-      if (memoTitle) memoTitle.textContent = isToday ? '📌 今日必做' : '📌 這天必做';
-      if (memoSub) {
-        memoSub.textContent = isToday
-          ? '僅限今天的備忘事項，不算每日任務、不計分，也不會自動帶到明天。'
-          : `僅限 ${Number(m)}月${Number(d)}日 的備忘事項，不算每日任務、不計分，也不會自動延續到其他天。`;
-      }
-      if (memoCount) memoCount.textContent = `${memos.filter(memo => memo.done).length}/${memos.length}`;
-      if (memoEl) {
-        memoEl.innerHTML = '';
-        if (!memos.length) {
-          memoEl.innerHTML = `<div class="empty">${isToday ? '今天還沒有特別要記的事，在下面新增吧 📌' : '這天沒有必做備忘事項 📌'}</div>`;
-        } else {
-          memos.forEach(memo => memoEl.appendChild(buildMemoElement(memo)));
         }
       }
 
@@ -987,7 +925,7 @@
         let cls = 'cal-day';
         let icon = '';
         if (ds === selectedDate) cls += ' selected';
-        if (s.totalScore > 100) {
+        if (s.totalScore >= 120) {
           cls += ' super';
           icon = '👑';
         } else if (s.normalTotal > 0 && s.baseScore === 100) {
@@ -1042,6 +980,29 @@
     document.getElementById('prevDay')?.addEventListener('click', () => shiftDate(-1));
     document.getElementById('nextDay')?.addEventListener('click', () => shiftDate(1));
 
+    // 新增僅限今日備忘錄
+    document.getElementById('addMemoBtn')?.addEventListener('click', () => {
+      const input = document.getElementById('newMemoInput');
+      const title = input.value.trim();
+      if (!title) {
+        showToast('請先輸入今天的備忘事項喔 📝');
+        return;
+      }
+      if (!Array.isArray(state.memos[selectedDate])) {
+        state.memos[selectedDate] = [];
+      }
+      state.memos[selectedDate].push({
+        id: 'm' + Date.now(),
+        title,
+        done: false
+      });
+      input.value = '';
+      save();
+      sfxCheck();
+      render();
+      showToast('已加入今日備忘錄！');
+    });
+
     document.getElementById('addTaskBtn')?.addEventListener('click', () => {
       const input = document.getElementById('newTaskInput');
       const title = input.value.trim();
@@ -1063,39 +1024,6 @@
       sfxCheck();
       render();
       showToast('已新增任務！');
-    });
-
-    function addMemo() {
-      const input = document.getElementById('newMemoInput');
-      const title = input ? input.value.trim() : '';
-      if (!title) {
-        showToast('請先輸入今日必做事項喔 📌');
-        return;
-      }
-      getMemos(selectedDate).push({
-        id: 'm' + Date.now() + Math.random().toString(36).slice(2, 7),
-        title,
-        done: false
-      });
-      input.value = '';
-      save();
-      sfxCheck();
-      render();
-      showToast(selectedDate === todayStr() ? '已新增今日必做 📌' : '已新增這天的必做事項 📌');
-    }
-
-    document.getElementById('addMemoBtn')?.addEventListener('click', addMemo);
-    document.getElementById('newMemoInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addMemo();
-      }
-    });
-    document.getElementById('newTaskInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        document.getElementById('addTaskBtn')?.click();
-      }
     });
 
     document.getElementById('prevMonth')?.addEventListener('click', () => {
@@ -1133,12 +1061,10 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (Array.isArray(data.tasks) && typeof data.records === 'object' && data.records !== null) {
+          if (Array.isArray(data.tasks) && typeof data.records === 'object') {
             state = {
-              sound: typeof data.sound === 'boolean' ? data.sound : true,
-              tasks: data.tasks,
-              records: data.records,
-              todayMemos: sanitizeMemos(data.todayMemos)
+              ...data,
+              memos: (data.memos && typeof data.memos === 'object') ? data.memos : {}
             };
             save();
             render();
